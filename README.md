@@ -1,6 +1,4 @@
-
-
-<div align="center">
+ <div align="center">
 
 # Deepesh Kumar Pandey
 
@@ -268,6 +266,25 @@ public:
 
 ---
 
+<details>
+<summary><b>Engineering Design Decisions</b></summary>
+
+I prioritize explicit reliability guarantees, bounded resource usage, and predictable execution over unnecessary complexity.
+
+| Design decision | Reasoning and application |
+|---|---|
+| **Persist before acknowledging** | Use transactional SQLite operations and WAL-backed persistence so accepted work can survive process restarts. Applied in Webhook Engine and Durable Log Cache Engine. |
+| **Prefer recoverable execution over exactly-once claims** | Use expiring worker leases, retry scheduling, and dead-letter handling. At-least-once delivery makes failure recovery explicit while requiring consumers to handle duplicates. |
+| **Bound memory and incoming workload** | Use LRU eviction to prevent unbounded cache growth and token-bucket rate limiting to control bursts and sustained load. |
+| **Make concurrency control explicit** | Use mutex-protected shared state, priority queues, condition variables, and worker pools rather than relying on uncontrolled concurrent execution. |
+| **Separate authorization from execution** | Keep agent tool execution behind Jev's deterministic Allow / Confirm / Deny evaluation instead of allowing model output to directly authorize actions. |
+| **Protect service and audit boundaries** | Use HMAC-signed service requests, AES-256-GCM encrypted audit logs, and HTTP target validation where the system crosses trust boundaries. |
+| **Design for failure and recovery** | Include WAL replay, atomic persistence, worker panic recovery, and graceful shutdown so failures have defined recovery paths. |
+
+</details>
+
+---
+
 ## More Projects
 
 | Project | Description | Stack |
@@ -376,4 +393,3 @@ Open to internships and collaboration on backend engineering, systems programmin
 </a>
 
 </div>
-
